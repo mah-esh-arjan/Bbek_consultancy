@@ -35,3 +35,11 @@
 @keyframes hero-pop { from { opacity: 0; scale: 0.4; } }
 @keyframes hero-bob { 50% { translate: 0 -12px; } }
 @keyframes hero-draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } }
+
+/* FlowButton colours on the deep green hero: white outline, fills white on hover. */
+.hero-flow {
+  --flow-ink: #ffffff;
+  --flow-border: rgb(255 255 255 / 0.6);
+  --flow-fill: #ffffff;
+  --flow-on-fill: var(--color-brand-deep);
+}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Photo } from "@/components/photo";
 import { Reveal } from "@/components/reveal";
+import { FlowButton } from "@/components/ui/flow-button";
 import { EnquirySection, Steps } from "@/components/sections";
 import { countryImages, images } from "@/content/images";
 import { countries, events, offices, posts, services } from "@/content/site";
@@ -32,8 +33,7 @@ export default function Home() {
               Placeholder: honest advice on courses, applications, tests and visas, from offices across Nepal.
             </p>
             <p className="mt-8 flex flex-wrap items-center gap-6">
-              {/* EXPERIMENT: tactile button (fx-press) */}
-              <a className="btn fx-press" href="#enquire">Talk to a counsellor</a>
+              <span className="hero-flow"><FlowButton text="Talk to a counsellor" href="#enquire" /></span>
               <a className="link" href="#destinations">Explore destinations</a>
             </p>
             <ul aria-label="Study destinations" className="mt-8 flex flex-wrap gap-2">
@@ -108,7 +108,7 @@ export default function Home() {
         <ul className="mt-8 space-y-6">
           {services.map((s, i) => (
             // EXPERIMENT: layered soft shadow (fx-shadow)
-            <li key={s.name} className={`card service fx-shadow grid overflow-hidden md:sticky md:grid-cols-2`} style={{ top: `${1.5 + i * 1.5}rem` }}>
+            <li key={s.name} className={`card service fx-shadow grid overflow-hidden md:sticky md:grid-cols-2`} style={{ top: `${5.5 + i * 1.25}rem` }}>
               <div className="self-center p-8 sm:p-12">
                 <h3>{s.name}</h3>
                 <p className="mt-4 text-xl">{s.text}</p>

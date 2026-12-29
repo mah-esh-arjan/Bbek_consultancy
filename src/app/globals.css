@@ -46,6 +46,9 @@
   :focus-visible { outline: 3px solid var(--color-heading); outline-offset: 2px; }
 }
 
+/* Room for the sticky top bar when jumping to a link or tabbing. */
+html { scroll-padding-top: 5.5rem; }
+
 /* Outside the layers on purpose, so size classes cannot override heading spacing. */
 h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -0.025em; }
 h1 { line-height: 1.15; letter-spacing: -0.03em; }

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { nav } from "@/content/nav";
 import { site } from "@/content/site";
+import { SlideTabs } from "./ui/slide-tabs";
 
 export function Header() {
   const pathname = usePathname();
@@ -13,8 +14,16 @@ export function Header() {
   const current = state.path === pathname ? state : { path: pathname, menu: false, group: "" };
   const close = () => setState({ path: pathname, menu: false, group: "" });
 
+  // The section the visitor is in, and the dropdown that is open, if any.
+  const activeIndex = nav.findIndex((item) =>
+    item.children
+      ? item.children.some((c) => c.href === pathname)
+      : pathname === item.href || pathname.startsWith(`${item.href}/`),
+  );
+  const openIndex = nav.findIndex((item) => item.label === current.group);
+
   return (
-    <header data-section="Top bar" className="border-b border-line bg-surface" onKeyDown={(e) => e.key === "Escape" && close()}>
+    <header data-section="Top bar" className="sticky top-0 z-40 border-b border-line bg-surface" onKeyDown={(e) => e.key === "Escape" && close()}>
       <div className="wrap flex flex-wrap items-center justify-between gap-x-6 py-3">
         <Link href="/" onClick={close} className="font-display text-2xl font-bold">
           {site.name}
@@ -31,21 +40,22 @@ export function Header() {
         <nav
           id="main-menu"
           aria-label="Main"
-          className={`${current.menu ? "block" : "hidden"} w-full xl:block xl:w-auto`}
+          className={`${current.menu ? "block" : "hidden"} w-full xl:block xl:w-auto max-xl:max-h-[calc(100svh-5rem)] max-xl:overflow-y-auto`}
           onBlur={(e) => {
             // Close an open dropdown when focus leaves the menu on desktop.
             if (!current.menu && !e.currentTarget.contains(e.relatedTarget)) close();
           }}
         >
-          <ul className="flex flex-col xl:flex-row xl:items-center xl:gap-5">
-            {nav.map((item) => {
+          <SlideTabs
+            active={openIndex >= 0 ? openIndex : activeIndex}
+            className="flex flex-col xl:flex-row xl:items-center"
+            cursorClassName="top-0 hidden h-11 bg-accent xl:block"
+          >
+            {(lit) => nav.map((item, i) => {
               const open = current.group === item.label;
               const id = `menu-${item.label.toLowerCase().replaceAll(" ", "-")}`;
-              // Highlight the section the visitor is in.
-              const active = item.children
-                ? item.children.some((c) => c.href === pathname)
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
-              const tone = active ? "text-accent" : "text-heading";
+              // White text under the green pill (desktop only), green for the current section.
+              const tone = `transition-colors xl:px-2.5 ${i === activeIndex ? "text-accent" : "text-heading"} ${i === lit ? "xl:text-surface" : ""}`;
               return (
                 <li key={item.label} className="xl:relative">
                   {item.children ? (
@@ -75,14 +85,14 @@ export function Header() {
                       </ul>
                     </>
                   ) : (
-                    <Link href={item.href!} onClick={close} aria-current={pathname === item.href ? "page" : undefined} className={`flex min-h-11 items-center font-semibold hover:underline ${tone}`}>
+                    <Link href={item.href!} onClick={close} aria-current={pathname === item.href ? "page" : undefined} className={`flex min-h-11 items-center font-semibold ${tone}`}>
                       {item.label}
                     </Link>
                   )}
                 </li>
               );
             })}
-          </ul>
+          </SlideTabs>
         </nav>
       </div>
     </header>
