@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* Change the look of the whole site here. */
+@theme {
+  /* Green theme on slate neutrals. */
+  --color-page: #f8fafc;
+  --color-surface: #ffffff;
+  --color-subtle: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-heading: #0f172a;
+  --color-body: #334155;
+  /* Small text on page or surface only: it fails AA on subtle and accent-tint. */
+  --color-muted: #64748b;
+  /* Primary buttons, the active menu item and key figures. Nothing else. */
+  --color-accent: #047857;
+  --color-accent-hover: #065f46;
+  --color-accent-tint: #ecfdf5;
+  /* Large green areas: header blocks and footer. */
+  --color-brand-deep: #064e3b;
+  --color-brand-light: #6ee7b7;
+  /* Form errors only. */
+  --color-danger: #b91c1c;
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  /* Reading sizes keep a 1.6 line height even when a size class is used. */
+  --text-base--line-height: 1.6;
+  --text-lg--line-height: 1.6;
+  --text-xl--line-height: 1.6;
+}
+
+@layer base {
+  body { @apply bg-page text-body font-sans text-base antialiased md:text-[1.0625rem] xl:text-[1.125rem]; }
+  p, dd { max-width: 65ch; }
+  /* Only 400 to 600 are loaded for body text, so keep browser "bold" at 600. */
+  b, strong, th { font-weight: 600; }
+  /* Figures line up in tables, fact lists, dates and phone numbers. */
+  table, dl, time, data, a[href^="tel:"] { font-variant-numeric: tabular-nums; }
+  h1, h2, h3, h4 { @apply font-display text-heading font-semibold text-balance; }
+  b, strong, th, dt, summary, label { color: var(--color-heading); }
+  h1 { @apply text-4xl font-bold sm:text-6xl; }
+  h2 { @apply text-3xl sm:text-4xl; }
+  h3 { @apply text-xl; }
+  :focus-visible { outline: 3px solid var(--color-heading); outline-offset: 2px; }
+}
+
+/* Outside the layers on purpose, so size classes cannot override heading spacing. */
+h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -0.025em; }
+h1 { line-height: 1.15; letter-spacing: -0.03em; }
+.font-display { letter-spacing: -0.02em; }
+/* Small headings need looser spacing or the words run together. */
+h3, h4, h2.text-lg, h2.text-xl { letter-spacing: -0.01em; }
+
+/* Deep green blocks: redefining the tokens turns all text inside them light. */
+.on-green {
+  --color-heading: #ffffff;
+  --color-body: #ecfdf5;
+  --color-muted: #a7f3d0;
+  background: var(--color-brand-deep);
+  color: var(--color-body);
+}
+.on-green .btn { background: #ffffff; color: var(--color-brand-deep); }
+.on-green .btn:hover { background: var(--color-brand-light); }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5; }
+  .section { @apply py-14 sm:py-20; }
+  .btn { @apply inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-surface transition-colors hover:bg-accent-hover disabled:opacity-60; }
+  .btn-secondary { @apply inline-flex min-h-12 items-center rounded-full border border-line bg-surface px-6 font-semibold text-heading transition-colors hover:bg-subtle; }
+  .link { @apply text-heading underline decoration-muted underline-offset-4 hover:decoration-heading hover:decoration-2; }
+  .card { @apply rounded-2xl border border-line bg-surface; }
+  .badge { @apply inline-block rounded-full bg-accent-tint px-3 text-base font-semibold text-accent; }
+  /* Control borders are darker than dividers so fields can be seen. */
+  .field { @apply mt-1 block min-h-11 w-full rounded-lg border border-muted bg-surface px-3 text-heading aria-invalid:border-danger; }
+}
+
+/* Movement. Everything here is switched off for people who ask for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .enter { animation: enter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .marquee { animation: marquee 30s linear infinite; }
+  .marquee-box:has(input:checked) .marquee { animation-play-state: paused; }
+  .word { animation: word 0.75s both; }
+  .word:last-child { animation-name: word-last; }
+  .reveal-wait { opacity: 0; transform: translateY(2.5rem); }
+  .reveal { transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .word:not(:last-child) { display: none; }
+}
+@keyframes enter { from { opacity: 0; transform: translateY(2rem) scale(0.96); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes word {
+  0% { opacity: 0; transform: translateY(60%); }
+  20%, 80% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-60%); }
+}
+@keyframes word-last { from { opacity: 0; transform: translateY(60%); } }

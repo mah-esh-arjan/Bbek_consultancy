@@ -1,0 +1,45 @@
+/*
+ * Visual experiments. Each block is independent: delete a block to switch that one off.
+ * The matching class in the markup is marked "EXPERIMENT" and is harmless without its block.
+ * To remove them all, delete this file and its import in layout.tsx.
+ */
+
+/* EXPERIMENT 1 (Hero): faint dot grid that fades out towards the text. */
+.fx-dots { position: relative; isolation: isolate; }
+.fx-dots::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--color-muted) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  opacity: 0.3;
+  mask-image: radial-gradient(ellipse at 80% 20%, black, transparent 70%);
+}
+
+/* EXPERIMENT 2 (Destinations): cards lift a little on hover and keyboard focus. */
+@media (prefers-reduced-motion: no-preference) {
+  .fx-lift { transition: translate 0.25s ease, border-color 0.25s ease; }
+  .fx-lift:is(:hover, :focus-visible) { translate: 0 -4px; border-color: var(--color-accent); }
+}
+
+/* EXPERIMENT 3 (How we help): layered soft shadow on the stacking panels. */
+.fx-shadow {
+  box-shadow:
+    0 1px 1px rgb(15 23 42 / 0.04),
+    0 2px 4px rgb(15 23 42 / 0.04),
+    0 8px 16px rgb(15 23 42 / 0.05),
+    0 24px 40px rgb(15 23 42 / 0.06);
+}
+
+/* EXPERIMENT 4 (Call-to-action buttons): raised at rest, presses down on click. */
+.fx-press {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(15 23 42 / 0.2), 0 4px 10px rgb(4 120 87 / 0.22);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, translate 0.1s ease;
+}
+.fx-press:active:not(:disabled) { translate: 0 1px; box-shadow: inset 0 2px 4px rgb(15 23 42 / 0.3); }
+
+/* EXPERIMENT 5 (Footer): angled edge instead of a straight border. */
+.fx-divided { position: relative; border-top: 0; }
+.fx-slant { display: block; position: absolute; bottom: 100%; left: 0; height: 2.5rem; fill: var(--color-brand-deep); pointer-events: none; }
