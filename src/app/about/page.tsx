@@ -1,6 +1,7 @@
 import { images, portraits } from "@/content/images";
 import type { Metadata } from "next";
 import { Photo } from "@/components/photo";
+import { ParallaxBand } from "@/components/parallax-band";
 import { EnquirySection, PageIntro } from "@/components/sections";
 import { site } from "@/content/site";
 
@@ -31,6 +32,7 @@ export default function About() {
         </section>
         <Photo src={images.meeting} alt="The team in a meeting" className="aspect-[4/3] rounded-3xl" />
       </div>
+      <ParallaxBand title="Where will you study next?" lead="Placeholder: a short line about the students we have guided and where they went." image={images.friends} />
       <section data-section="Our counsellors" className="wrap section">
         <h2>Our counsellors</h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

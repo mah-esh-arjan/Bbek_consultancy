@@ -1,0 +1,16 @@
+/* About page parallax section. A flat deep green tint keeps the text readable over any photo. */
+.parallax {
+  --color-heading: #ffffff;
+  position: relative;
+  display: flex;
+  min-height: max(24rem, 70svh);
+  align-items: center;
+  overflow: hidden;
+  background: var(--color-brand-deep);
+  color: #ffffff;
+  text-align: center;
+}
+/* Taller than the section, so there is spare photo to move through. */
+.parallax-photo { position: absolute; inset: -30% 0; translate: 0 clamp(-18%, var(--offset, 0px) * -0.3, 18%); }
+.parallax::after { content: ""; position: absolute; inset: 0; background: rgb(6 78 59 / 0.74); }
+.parallax-text { position: relative; z-index: 1; padding-block: 4rem; }

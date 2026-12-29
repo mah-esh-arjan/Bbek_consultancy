@@ -9,6 +9,7 @@ import "./experiments.css";
 import "./hero.css";
 import "./services.css";
 import "./journey.css";
+import "./parallax.css";
 
 const body = Inter({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
 const heading = Plus_Jakarta_Sans({ variable: "--font-heading", subsets: ["latin"], weight: ["500", "600", "700"], display: "swap" });
